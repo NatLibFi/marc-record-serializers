@@ -46,14 +46,14 @@
 		"@natlibfi/marc-record": "^11.0.3",
 		"@xmldom/xmldom": "^0.9.12",
 		"stream-chain": "^3.6.3",
-		"stream-json": "^3.6.0",
+		"stream-json": "^3.9.1",
 		"xml2js": "^0.6.2",
-		"yargs": "^18.0.0"
+		"yargs": "^18.2.1"
 	},
 	"devDependencies": {
 		"cross-env": "^10.1.0",
 		"debug": "^4.4.3",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.10.0"
+		"eslint": "^10.17.0"
 	}
 }
