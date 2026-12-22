@@ -5,3 +5,5 @@ dist
 .nyc_output
 .vscode
 .DS_Store
+# private scratch workspace (nested repo, never publish)
+workspace/
