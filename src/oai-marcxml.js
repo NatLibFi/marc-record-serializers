@@ -1,6 +1,7 @@
 import {MarcRecord} from '@natlibfi/marc-record';
 import {XMLSerializer, DOMParser, DOMImplementation} from '@xmldom/xmldom';
 import {EventEmitter} from 'events';
+import {StringDecoder} from 'string_decoder';
 
 import createDebugLogger from 'debug';
 
@@ -20,6 +21,7 @@ export function reader(stream, validationOptions = {}) {
 
   function start() {
 
+    const decoder = new StringDecoder('utf8');
     let charbuffer = '';
 
     stream.on('end', () => {
@@ -31,7 +33,7 @@ export function reader(stream, validationOptions = {}) {
     });
 
     stream.on('data', data => {
-      charbuffer += data.toString();
+      charbuffer += decoder.write(data);
 
       debugData(charbuffer);
       while (1) {

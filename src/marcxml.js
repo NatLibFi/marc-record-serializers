@@ -1,6 +1,7 @@
 import {MarcRecord} from '@natlibfi/marc-record';
 import {Parser, Builder} from 'xml2js';
 import {EventEmitter} from 'events';
+import {StringDecoder} from 'string_decoder';
 import createDebugLogger from 'debug';
 import {stripPrefix} from 'xml2js/lib/processors.js';
 
@@ -17,6 +18,7 @@ export function reader(stream, validationOptions = {}, nameSpace = '') {
   return emitter;
 
   function start() {
+    const decoder = new StringDecoder('utf8');
     let charbuffer = '';
 
     stream.on('end', () => {
@@ -28,7 +30,7 @@ export function reader(stream, validationOptions = {}, nameSpace = '') {
     });
 
     stream.on('data', async data => {
-      charbuffer += data.toString();
+      charbuffer += decoder.write(data);
 
       while (1) {
         let pos = charbuffer.indexOf(`<${nameSpacePrefix}record`);

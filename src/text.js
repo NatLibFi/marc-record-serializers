@@ -1,5 +1,6 @@
 import {MarcRecord} from '@natlibfi/marc-record';
 import {EventEmitter} from 'events';
+import {StringDecoder} from 'string_decoder';
 import createDebugLogger from 'debug';
 
 const debug = createDebugLogger('@natlibfi/marc-record-serializers:text');
@@ -14,16 +15,18 @@ export function reader(stream, validationOptions = {}) {
   function start() {
 
     MarcRecord.setValidationOptions(validationOptions);
+    const decoder = new StringDecoder('utf8');
     let buffer = '';
 
     stream.on('data', data => {
       debug(`streamEvent: data`);
-      buffer += data;
+      buffer += decoder.write(data);
       flush();
     });
 
     stream.on('end', () => {
       debug(`streamEvent: end`);
+      buffer += decoder.end();
       // 1st param undefined -> remove previous results from regexp object
       flush(undefined, true);
       emitter.emit('end');
