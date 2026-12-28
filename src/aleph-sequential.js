@@ -3,6 +3,7 @@ import {MarcRecord} from '@natlibfi/marc-record';
 import {Buffer} from 'buffer';
 // Node polyfill
 import {EventEmitter} from 'events';
+import {StringDecoder} from 'string_decoder';
 import createDebugLogger from 'debug';
 
 const FIXED_FIELD_TAGS = ['FMT', '001', '002', '003', '004', '005', '006', '007', '008', '009'];
@@ -40,6 +41,7 @@ export function reader(stream, validationOptions = {}, genF001fromSysNo = false)
   // eslint-disable-next-line max-lines-per-function
   function start() {
 
+    const decoder = new StringDecoder('utf8');
     let charbuffer = '';
     const linebuffer = [];
     let count = 0;
@@ -47,7 +49,7 @@ export function reader(stream, validationOptions = {}, genF001fromSysNo = false)
     let currentId;
 
     stream.on('data', data => {
-      charbuffer += data.toString();
+      charbuffer += decoder.write(data);
 
       while (1) {
         const pos = charbuffer.indexOf('\n');

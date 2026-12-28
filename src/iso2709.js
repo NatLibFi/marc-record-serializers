@@ -1,4 +1,5 @@
 import {EventEmitter} from 'events';
+import {StringDecoder} from 'string_decoder';
 import {MarcRecord} from '@natlibfi/marc-record';
 //import createDebugLogger from 'debug';
 
@@ -13,6 +14,7 @@ export function reader(stream, validationOptions = {}) {
   return emitter;
 
   function start() {
+    const decoder = new StringDecoder('utf8');
     var charbuffer = '';
 
     stream.on('end', () => {
@@ -24,7 +26,7 @@ export function reader(stream, validationOptions = {}) {
     });
 
     stream.on('data', data => {
-      charbuffer += data;
+      charbuffer += decoder.write(data);
 
       while (1) {
         const pos = charbuffer.indexOf('\x1D');
